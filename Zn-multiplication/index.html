@@ -194,18 +194,20 @@ Submitters must document their choice of parameters and explain why they believe
 <div class="code-block">
 <pre><code>
 $ python3 harness/run_submission.py -h
-usage: run_submission.py [-h] [--num_runs NUM_RUNS] [--seed SEED] [--count_only] [--remote]
+usage: run_submission.py [-h] [--num_runs NUM_RUNS] [--seed SEED]
+                         [--clrtxt CLRTXT]
                          {0,1,2,3}
 
-Run the Zn-multiplication FHE benchmark.
+Run the 64-bits mul FHE benchmark.
 
 positional arguments:
   {0,1,2,3}            Instance size (0-single/1-small/2-medium/3-large)
 
 options:
   -h, --help           show this help message and exit
-  --num_runs NUM_RUNS  Number of times to run <a href="https://github.com/fhe-benchmarking/Zn-multiplication/blob/main/harness/run_submission.py#L109" style="color: #63b3ed;">steps 4-9</a> (default: 1)
-  --seed SEED          Random seed for dataset and query generation
+  --num_runs NUM_RUNS  Number of times to run <a href="https://github.com/fhe-benchmarking/Zn-multiplication/blob/5a9cc9c833b12253ed5835f3ff26e0736215efbf/harness/run_submission.py#L80" style="color: #63b3ed;">steps 5-9</a> (default: 1)
+  --seed SEED          Random seed for dataset generation
+  --clrtxt CLRTXT      Specify with 1 if to rerun the cleartext computation
 </code></pre>
 </div>
 You can find more details on the <a href="https://github.com/fhe-benchmarking/Zn-multiplication">Zn-multiplication Github repository</a>.

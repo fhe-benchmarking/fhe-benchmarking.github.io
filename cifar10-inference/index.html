@@ -191,24 +191,37 @@ Submitters must document their choice of parameters and explain why they believe
 <div class="code-block">
 <pre><code>
 $ python3 harness/run_submission.py -h
-usage: run_submission.py [-h] [--num_runs NUM_RUNS] [--seed SEED] [--count_only] [--remote]
+usage: run_submission.py [-h] [--num_runs NUM_RUNS] [--seed SEED]
+                         [--clrtxt CLRTXT] [--remote] [--model MODEL]
+                         [--dataset DATASET]
                          {0,1,2,3}
 
-Run the ml-inference FHE benchmark.
+Run ML Inference FHE benchmark.
 
 positional arguments:
-  {0,1,2,3}            Instance size (0-toy/1-small/2-medium/3-large)
+  {0,1,2,3}            Instance size (0-single/1-small/2-medium/3-large)
 
 options:
   -h, --help           show this help message and exit
-  --num_runs NUM_RUNS  Number of times to run <a href="https://github.com/fhe-benchmarking/ml-inference/blob/b85401384b1e5e5f079beb42cceb2a424c4977ab/harness/run_submission.py#L109" style="color: #63b3ed;">steps 4-9</a> (default: 1)
+  --num_runs NUM_RUNS  Number of times to run <a href="https://github.com/fhe-benchmarking/ml-inference/blob/9070ffc43b5e2d2b8b6004edf04231cd1b7854ac/harness/run_submission.py#L100" style="color: #63b3ed;">steps 4-9</a> (default: 1)
   --seed SEED          Random seed for dataset and query generation
-  --count_only         Only count # of matches, do not return payloads
+  --clrtxt CLRTXT      Specify with 1 if to rerun the cleartext computation
   --remote             Run example submission in remote backend mode
+  --model MODEL        Pick a model run (default: mlp for mnist, resnet20 for cifar10)
+  --dataset DATASET    Pick a dataset run (default: mnist)
 </code></pre>
 </div>
 
-<p>Note that in the future, this workload will be updated to support more models and more datasets.</p>
+<p>The dataset defaults to MNIST, so this workload must be selected with <code>--dataset cifar10</code>; the model then defaults to ResNet-20.
+For example, the single inference is run with:</p>
+
+<div class="code-block">
+<pre><code>
+$ python3 harness/run_submission.py 0 --dataset cifar10
+</code></pre>
+</div>
+
+<p>The remote backend mode (<code>--remote</code>) is currently available only for the <a href="../ml-inference/index.html">MNIST workload</a>.</p>
 
 You can find more details on the <a href="https://github.com/fhe-benchmarking/ml-inference">ml-inference Github repository</a>.
 
