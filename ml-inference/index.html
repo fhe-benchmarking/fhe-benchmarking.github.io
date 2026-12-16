@@ -212,15 +212,19 @@ options:
 </code></pre>
 </div>
 
-<p>The dataset defaults to MNIST and the model to the MLP, so the single inference of this workload is run with:</p>
+<p>The same harness serves every dataset of the ML inference workload: <code>--dataset</code> selects the dataset and <code>--model</code> names the model that the submission implements.
+This page covers MNIST, the default dataset; CIFAR-10 has its <a href="../cifar10-inference/index.html">own page</a>.
+The reference implementation evaluates an MLP, the default model for this dataset.
+A submission that evaluates a different network, for example LeNet-5, must replace everything that is specific to the network: the plaintext model in <code>harness/mnist</code>, which the harness runs to report the plaintext accuracy next to the encrypted one, the trained weights, and the encrypted implementation in <code>submissions/mnist</code>.
+It must also document the architecture and meet the quality bar above.
+<code>--model</code> does not select any of these: it only names the network, and that name is shown in the Model column of the results tables.</p>
 
 <div class="code-block">
 <pre><code>
 $ python3 harness/run_submission.py 0
+$ python3 harness/run_submission.py 0 --model lenet5
 </code></pre>
 </div>
-
-<p>The same harness also runs the <a href="../cifar10-inference/index.html">CIFAR-10 workload</a>, selected with <code>--dataset cifar10</code>.</p>
 
 You can find more details on the <a href="https://github.com/fhe-benchmarking/ml-inference">ml-inference Github repository</a>.
 
