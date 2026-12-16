@@ -221,10 +221,12 @@ It must also document the architecture and meet the quality bar above.
 
 <div class="code-block">
 <pre><code>
-$ python3 harness/run_submission.py 0 --dataset cifar10
+$ python3 harness/run_submission.py 0 --dataset cifar10 --model resnet20
 $ python3 harness/run_submission.py 0 --dataset cifar10 --model vgg11
 </code></pre>
 </div>
+
+<p>Since <code>resnet20</code> is the default model for <code>cifar10</code>, the first command is equivalent to <code>python3 harness/run_submission.py 0 --dataset cifar10</code>.</p>
 
 <p>The remote backend mode (<code>--remote</code>) is currently available only for MNIST.</p>
 

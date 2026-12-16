@@ -221,10 +221,12 @@ It must also document the architecture and meet the quality bar above.
 
 <div class="code-block">
 <pre><code>
-$ python3 harness/run_submission.py 0
-$ python3 harness/run_submission.py 0 --model lenet5
+$ python3 harness/run_submission.py 0 --dataset mnist --model mlp
+$ python3 harness/run_submission.py 0 --dataset mnist --model lenet5
 </code></pre>
 </div>
+
+<p>Since <code>mnist</code> and <code>mlp</code> are the defaults, the first command is equivalent to <code>python3 harness/run_submission.py 0</code>.</p>
 
 You can find more details on the <a href="https://github.com/fhe-benchmarking/ml-inference">ml-inference Github repository</a>.
 
