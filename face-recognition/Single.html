@@ -32,7 +32,7 @@
     <table id="resultsTable" class="display">
         <thead>
             <tr>
-                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="10">Timing (server)</th>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="14">Timing (harness)</th> <th class="divider"></th> <th colspan="20">Timing (server)</th>
             </tr>
             <tr><th id="col0" class="submitter-header" title="Submitter Name">Name</th>
     <th id="col1" class="submitter-header" title="Submission Date">Date</th>
@@ -52,23 +52,44 @@
     <th id="col15" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
     <th id="col16" class="harness-timing-header" title="Input encryption">Input Enc</th>
     <th id="col17" class="harness-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-    <th id="col19" class="divider"></th>
-    <th id="col20" class="server-timing-header" title="Total Time">Total</th>
-    <th id="col21" class="server-timing-header" title="Server-reported I/O time">I/O</th>
-    <th id="col22" class="server-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col23" class="server-timing-header" title="Key Generation">Keygen</th>
-    <th id="col24" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
-    <th id="col25" class="server-timing-header" title="Input generation">Input Gen</th>
-    <th id="col26" class="server-timing-header" title="Input preprocessing">Input Prep</th>
-    <th id="col27" class="server-timing-header" title="Input encryption">Input Enc</th>
-    <th id="col28" class="server-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col29" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="col18" class="harness-timing-header" title="Result decryption">Decrypt</th>
+    <th id="col19" class="harness-timing-header" title="Result postprocessing (client side)">Postproc</th>
+    <th id="col20" class="harness-timing-header" title="Harness: plaintext ArcFace inference (batched)">Harness Infer</th>
+    <th id="col21" class="harness-timing-header" title="Harness: quality check">Quality Check</th>
+    <th id="col22" class="harness-timing-header" title="Offline setup total (keygen + model prep)">Offline Total</th>
+    <th id="col23" class="harness-timing-header" title="Online evaluation total (input -> result)">Online Total</th>
+    <th id="col24" class="divider"></th>
+    <th id="col25" class="server-timing-header" title="Server-reported total time">Total</th>
+    <th id="col26" class="server-timing-header" title="Server-reported encrypted computation">Compute</th>
+    <th id="col27" class="server-timing-header" title="Server process lifetime">Lifetime</th>
+    <th id="col28" class="server-timing-header" title="Pipeline load and key setup">Pipeline Setup</th>
+    <th id="col29" class="server-timing-header" title="Packed model I/O">Model I/O</th>
+    <th id="col30" class="server-timing-header" title="Runtime circuit compilation">Circuit Compile</th>
+    <th id="col31" class="server-timing-header" title="Ciphertext input I/O, summed worker-seconds">CT Input I/O (w-s)</th>
+    <th id="col32" class="server-timing-header" title="Ciphertext transport, summed worker-seconds">CT Transport (w-s)</th>
+    <th id="col33" class="server-timing-header" title="Encrypted inference, summed worker-seconds">Enc Inference (w-s)</th>
+    <th id="col34" class="server-timing-header" title="Backbone forward pass, summed worker-seconds">Backbone (w-s)</th>
+    <th id="col35" class="server-timing-header" title="Embedding normalization, summed worker-seconds">Normalization (w-s)</th>
+    <th id="col36" class="server-timing-header" title="Inner product / matching, summed worker-seconds">Inner Product (w-s)</th>
+    <th id="col37" class="server-timing-header" title="Mean encrypted wall time per pair">Per Pair</th>
+    <th id="col38" class="server-timing-header" title="Encrypted embedding inference">Embedding Inference</th>
+    <th id="col39" class="server-timing-header" title="Encrypted pair matching">Pair Matching</th>
+    <th id="col40" class="server-timing-header" title="Time during which inference and matching ran concurrently">Infer/Match Overlap</th>
+    <th id="col41" class="server-timing-header" title="GPU worker setup">GPU Worker Setup</th>
+    <th id="col42" class="server-timing-header" title="Scorer startup">Scorer Startup</th>
+    <th id="col43" class="server-timing-header" title="Remote back-end overhead around the encrypted computation">Backend Overhead</th>
+    <th id="col44" class="server-timing-header" title="Query upload to the worker and result download">Upload</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1M</td><td>1M</td><td class="divider"></td><td>43.33m</td><td>1.852s</td><td>4.8112m</td><td>24.16m</td><td>262.8ms</td><td>4.8755s</td><td>1.316m</td><td>12.4m</td><td>31.99s</td><td class="divider"></td><td>12.34m</td><td>5.8362m</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.8348m</td><td></td>
+                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1M</td><td>1M</td><td class="divider"></td><td>43.33m</td><td>1.852s</td><td>4.8112m</td><td>24.16m</td><td>262.8ms</td><td>4.8755s</td><td>1.316m</td><td>12.4m</td><td>31.99s</td><td>10ms</td><td></td><td>1.3333ms</td><td>29m</td><td>14.33m</td><td class="divider"></td><td>12.34m</td><td>1.8348m</td><td>12.35m</td><td>10.5m</td><td>5.8362m</td><td>4.5327m</td><td>320ms</td><td>238.9ms</td><td>13.63m</td><td>13.6m</td><td>1.2542s</td><td>203.6ms</td><td>1.8348m</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/vboddeti/CryptoFace-Latti-GPU">Vishnu Boddeti</a></td><td>2026&#8209;09&#8209;23 17:05:56</td><td>GPU</td><td>L</td><td class="divider"></td><td>7.6G</td><td>15.9M</td><td>95M</td><td>1.6M</td><td class="divider"></td><td>9.2338m</td><td>1.5323s</td><td>3.6864m</td><td>3.2429s</td><td>913.4ms</td><td>14.82s</td><td>1.297m</td><td>2.6565m</td><td>1.2506m</td><td>88.9ms</td><td></td><td>2.0667ms</td><td>3.766m</td><td>5.4678m</td><td class="divider"></td><td>2.6182m</td><td>14.28s</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>13.02s</td><td>1.2673s</td><td>447.4us</td><td>2.2671m</td><td>1.2166m</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/face-recognition">Lattica AI</a></td><td>2026&#8209;11&#8209;27 11:18:13</td><td>GPU</td><td>R</td><td class="divider"></td><td>4.4G</td><td>0B</td><td>12M</td><td>1M</td><td class="divider"></td><td>1.1883m</td><td>379ms</td><td>1.0798m</td><td>7.1ms</td><td>167.1ms</td><td>2.5085s</td><td>1.195s</td><td>1.1292s</td><td>1.1122s</td><td>7.2ms</td><td></td><td>633.3us</td><td>1.0863m</td><td>6.1198s</td><td class="divider"></td><td></td><td>154.2ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>38.43ms</td><td>58.33ms</td>
             </tr>
         </tbody>
     </table>
@@ -82,9 +103,9 @@
                     columns: ':not(.no-toggle)'
                 }],
                 columnDefs: [
-                    { targets: [11, 15, 22, 23, 24, 25, 26, 27, 29], visible: false },
-                    { targets: [0, 1, 2, 3, 4, 7, 9, 10, 19], className: 'no-toggle' },
-                    { targets: [4, 9, 19], orderable: false, searchable: false, className: 'divider' }
+                    { targets: [11, 15, 19, 20, 21, 22, 23, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], visible: false },
+                    { targets: [0, 1, 2, 3, 4, 7, 9, 10, 24], className: 'no-toggle' },
+                    { targets: [4, 9, 24], orderable: false, searchable: false, className: 'divider' }
                 ],
                 pageLength: 25,
                 order: [[1, 'desc']]
