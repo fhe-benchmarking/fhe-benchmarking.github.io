@@ -32,7 +32,7 @@
     <table id="resultsTable" class="display">
         <thead>
             <tr>
-                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="14">Timing (harness)</th> <th class="divider"></th> <th colspan="20">Timing (server)</th>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="14">Timing (harness)</th> <th class="divider"></th> <th colspan="21">Server reported</th>
             </tr>
             <tr><th id="col0" class="submitter-header" title="Submitter Name">Name</th>
     <th id="col1" class="submitter-header" title="Submission Date">Date</th>
@@ -79,17 +79,18 @@
     <th id="col42" class="server-timing-header" title="Scorer startup">Scorer Startup</th>
     <th id="col43" class="server-timing-header" title="Remote back-end overhead around the encrypted computation">Backend Overhead</th>
     <th id="col44" class="server-timing-header" title="Query upload to the worker and result download">Upload</th>
+    <th id="col45" class="server-timing-header" title="Packed model weights size as self-reported by the server (not measured by the harness)">Packed Model</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1M</td><td>1M</td><td class="divider"></td><td>43.33m</td><td>1.852s</td><td>4.8112m</td><td>24.16m</td><td>262.8ms</td><td>4.8755s</td><td>1.316m</td><td>12.4m</td><td>31.99s</td><td>10ms</td><td></td><td>1.3333ms</td><td>29m</td><td>14.33m</td><td class="divider"></td><td>12.34m</td><td>1.8348m</td><td>12.35m</td><td>10.5m</td><td>5.8362m</td><td>4.5327m</td><td>320ms</td><td>238.9ms</td><td>13.63m</td><td>13.6m</td><td>1.2542s</td><td>203.6ms</td><td>1.8348m</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1M</td><td>1M</td><td class="divider"></td><td>43.33m</td><td>1.852s</td><td>4.8112m</td><td>24.16m</td><td>262.8ms</td><td>4.8755s</td><td>1.316m</td><td>12.4m</td><td>31.99s</td><td>10ms</td><td></td><td>1.3333ms</td><td>29m</td><td>14.33m</td><td class="divider"></td><td>12.34m</td><td>1.8348m</td><td>12.35m</td><td>10.5m</td><td>5.8362m</td><td>4.5327m</td><td>320ms</td><td>238.9ms</td><td>13.63m</td><td>13.6m</td><td>1.2542s</td><td>203.6ms</td><td>1.8348m</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td><a href="https://github.com/vboddeti/CryptoFace-Latti-GPU">Vishnu Boddeti</a></td><td>2026&#8209;09&#8209;23 17:05:56</td><td>GPU</td><td>L</td><td class="divider"></td><td>7.6G</td><td>15.9M</td><td>95M</td><td>1.6M</td><td class="divider"></td><td>9.2338m</td><td>1.5323s</td><td>3.6864m</td><td>3.2429s</td><td>913.4ms</td><td>14.82s</td><td>1.297m</td><td>2.6565m</td><td>1.2506m</td><td>88.9ms</td><td></td><td>2.0667ms</td><td>3.766m</td><td>5.4678m</td><td class="divider"></td><td>2.6182m</td><td>14.28s</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>13.02s</td><td>1.2673s</td><td>447.4us</td><td>2.2671m</td><td>1.2166m</td><td></td><td></td>
+                <td><a href="https://github.com/vboddeti/CryptoFace-Latti-GPU">Vishnu Boddeti</a></td><td>2026&#8209;09&#8209;23 17:05:56</td><td>GPU</td><td>L</td><td class="divider"></td><td>7.6G</td><td>15.9M</td><td>95M</td><td>1.6M</td><td class="divider"></td><td>9.2338m</td><td>1.5323s</td><td>3.6864m</td><td>3.2429s</td><td>913.4ms</td><td>14.82s</td><td>1.297m</td><td>2.6565m</td><td>1.2506m</td><td>88.9ms</td><td></td><td>2.0667ms</td><td>3.766m</td><td>5.4678m</td><td class="divider"></td><td>2.6182m</td><td>14.28s</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>13.02s</td><td>1.2673s</td><td>447.4us</td><td>2.2671m</td><td>1.2166m</td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td><a href="https://github.com/Lattica-ai/face-recognition">Lattica AI</a></td><td>2026&#8209;11&#8209;27 11:18:13</td><td>GPU</td><td>R</td><td class="divider"></td><td>4.4G</td><td>0B</td><td>12M</td><td>1M</td><td class="divider"></td><td>1.1883m</td><td>379ms</td><td>1.0798m</td><td>7.1ms</td><td>167.1ms</td><td>2.5085s</td><td>1.195s</td><td>1.1292s</td><td>1.1122s</td><td>7.2ms</td><td></td><td>633.3us</td><td>1.0863m</td><td>6.1198s</td><td class="divider"></td><td></td><td>154.2ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>38.43ms</td><td>58.33ms</td>
+                <td><a href="https://github.com/Lattica-ai/face-recognition">Lattica AI</a></td><td>2026&#8209;11&#8209;27 11:18:13</td><td>GPU</td><td>R</td><td class="divider"></td><td>4.4G</td><td></td><td>12M</td><td>1M</td><td class="divider"></td><td>1.1883m</td><td>379ms</td><td>1.0798m</td><td>7.1ms</td><td>167.1ms</td><td>2.5085s</td><td>1.195s</td><td>1.1292s</td><td>1.1122s</td><td>7.2ms</td><td></td><td>633.3us</td><td>1.0863m</td><td>6.1198s</td><td class="divider"></td><td></td><td>154.2ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>38.43ms</td><td>58.33ms</td><td>25.9G</td>
             </tr>
         </tbody>
     </table>
