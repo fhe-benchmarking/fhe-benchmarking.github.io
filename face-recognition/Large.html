@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>FHE Benchmarking Results - Face Recognition (Large Batch)</title>
+    <title>FHE Benchmarking Results - Face Recognition (Large Batch - 1024)</title>
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
@@ -27,12 +27,12 @@
     </style>
 </head>
 <body>
-    <h1>FHE Benchmarking Results - Face Recognition (Large Batch)</h1>
+    <h1>FHE Benchmarking Results - Face Recognition (Large Batch - 1024)</h1>
     
     <table id="resultsTable" class="display">
         <thead>
             <tr>
-                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="2">Quality</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="10">Timing (server)</th>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="2">Quality</th> <th class="divider"></th> <th colspan="14">Timing (harness)</th> <th class="divider"></th> <th colspan="21">Server reported</th>
             </tr>
             <tr><th id="col0" class="submitter-header" title="Submitter Name">Name</th>
     <th id="col1" class="submitter-header" title="Submission Date">Date</th>
@@ -40,7 +40,7 @@
     <th id="col3" class="submitter-header" title="Remote/Local">R/L</th>
     <th id="col4" class="divider"></th>
     <th id="col5" class="bandwidth-header" title="Size of keys">Keys</th>
-    <th id="col6" class="bandwidth-header" title="Packed model weights size">Packed Model</th>
+    <th id="col6" class="bandwidth-header" title="Packed model weights size, as measured on the harness machine (0B: model is stored on the remote server)">Packed Model</th>
     <th id="col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
     <th id="col8" class="bandwidth-header" title="Encrypted results size">Result</th>
     <th id="col9" class="divider"></th>
@@ -55,23 +55,39 @@
     <th id="col18" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
     <th id="col19" class="harness-timing-header" title="Input encryption">Input Enc</th>
     <th id="col20" class="harness-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col21" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-    <th id="col22" class="divider"></th>
-    <th id="col23" class="server-timing-header" title="Total Time">Total</th>
-    <th id="col24" class="server-timing-header" title="Server-reported I/O time">I/O</th>
-    <th id="col25" class="server-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col26" class="server-timing-header" title="Key Generation">Keygen</th>
-    <th id="col27" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
-    <th id="col28" class="server-timing-header" title="Input generation">Input Gen</th>
-    <th id="col29" class="server-timing-header" title="Input preprocessing">Input Prep</th>
-    <th id="col30" class="server-timing-header" title="Input encryption">Input Enc</th>
-    <th id="col31" class="server-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col32" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="col21" class="harness-timing-header" title="Result decryption">Decrypt</th>
+    <th id="col22" class="harness-timing-header" title="Result postprocessing (client side)">Postproc</th>
+    <th id="col23" class="harness-timing-header" title="Harness: plaintext ArcFace inference (batched)">Harness Infer</th>
+    <th id="col24" class="harness-timing-header" title="Harness: quality check">Quality Check</th>
+    <th id="col25" class="harness-timing-header" title="Offline setup total (keygen + model prep)">Offline Total</th>
+    <th id="col26" class="harness-timing-header" title="Online evaluation total (input -> result)">Online Total</th>
+    <th id="col27" class="divider"></th>
+    <th id="col28" class="server-timing-header" title="Server-reported total time">Total</th>
+    <th id="col29" class="server-timing-header" title="Server-reported encrypted computation">Compute</th>
+    <th id="col30" class="server-timing-header" title="Server process lifetime">Lifetime</th>
+    <th id="col31" class="server-timing-header" title="Pipeline load and key setup">Pipeline Setup</th>
+    <th id="col32" class="server-timing-header" title="Packed model I/O">Model I/O</th>
+    <th id="col33" class="server-timing-header" title="Runtime circuit compilation">Circuit Compile</th>
+    <th id="col34" class="server-timing-header" title="Ciphertext input I/O, summed worker-seconds">CT Input I/O (w-s)</th>
+    <th id="col35" class="server-timing-header" title="Ciphertext transport, summed worker-seconds">CT Transport (w-s)</th>
+    <th id="col36" class="server-timing-header" title="Encrypted inference, summed worker-seconds">Enc Inference (w-s)</th>
+    <th id="col37" class="server-timing-header" title="Backbone forward pass, summed worker-seconds">Backbone (w-s)</th>
+    <th id="col38" class="server-timing-header" title="Embedding normalization, summed worker-seconds">Normalization (w-s)</th>
+    <th id="col39" class="server-timing-header" title="Inner product / matching, summed worker-seconds">Inner Product (w-s)</th>
+    <th id="col40" class="server-timing-header" title="Mean encrypted wall time per pair">Per Pair</th>
+    <th id="col41" class="server-timing-header" title="Encrypted embedding inference">Embedding Inference</th>
+    <th id="col42" class="server-timing-header" title="Encrypted pair matching">Pair Matching</th>
+    <th id="col43" class="server-timing-header" title="Time during which inference and matching ran concurrently">Infer/Match Overlap</th>
+    <th id="col44" class="server-timing-header" title="GPU worker setup">GPU Worker Setup</th>
+    <th id="col45" class="server-timing-header" title="Scorer startup">Scorer Startup</th>
+    <th id="col46" class="server-timing-header" title="Remote back-end overhead around the encrypted computation">Backend Overhead</th>
+    <th id="col47" class="server-timing-header" title="Query upload to the worker and result download">Upload</th>
+    <th id="col48" class="server-timing-header" title="Packed model weights size as self-reported by the server (not measured by the harness)">Packed Model</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1G</td><td>1G</td><td class="divider"></td><td>0.8477</td><td>0.9355</td><td class="divider"></td><td>7.0856h</td><td>441.8ms</td><td>4.8345m</td><td>6.7397m</td><td>1.4352s</td><td>4.6448m</td><td>28m</td><td>6.2572h</td><td>50.84s</td><td class="divider"></td><td>6.2549h</td><td>6.1368m</td><td></td><td></td><td></td><td></td><td></td><td></td><td>6.0733h</td><td></td>
+                <td><a href="https://github.com/fhe-benchmarking/face-recognition">Reference</a></td><td>2026&#8209;08&#8209;18 03:38:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>28.8G</td><td>114.1G</td><td>128.1G</td><td>1G</td><td class="divider"></td><td>0.8477</td><td>0.9355</td><td class="divider"></td><td>7.0856h</td><td>441.8ms</td><td>4.8345m</td><td>6.7397m</td><td>1.4352s</td><td>4.6448m</td><td>28m</td><td>6.2572h</td><td>50.84s</td><td>10.17ms</td><td>4.6024m</td><td>3.7ms</td><td>11.58m</td><td>6.8925h</td><td class="divider"></td><td>6.2549h</td><td>6.0733h</td><td>6.2564h</td><td>10.89m</td><td>6.1368m</td><td>4.622m</td><td>11.83m</td><td>5.2069m</td><td>394h</td><td>393.5h</td><td>29.56m</td><td>4.5595m</td><td>21.35s</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
         </tbody>
     </table>
@@ -85,9 +101,9 @@
                     columns: ':not(.no-toggle)'
                 }],
                 columnDefs: [
-                    { targets: [14, 18, 25, 26, 27, 28, 29, 30, 32], visible: false },
-                    { targets: [0, 1, 2, 3, 4, 7, 9, 12, 13, 22], className: 'no-toggle' },
-                    { targets: [4, 9, 12, 22], orderable: false, searchable: false, className: 'divider' }
+                    { targets: [14, 18, 22, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47], visible: false },
+                    { targets: [0, 1, 2, 3, 4, 7, 9, 12, 13, 27], className: 'no-toggle' },
+                    { targets: [4, 9, 12, 27], orderable: false, searchable: false, className: 'divider' }
                 ],
                 pageLength: 25,
                 order: [[1, 'desc']]
