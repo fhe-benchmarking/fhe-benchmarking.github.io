@@ -1,113 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>FHE Benchmarking Results - Fetch by Similarity (Fetch - Small)</title>
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 8px; }
-        #resultsTable { border-collapse: collapse; }
-        #resultsTable th, #resultsTable td { padding: 4px 8px; }
-        #resultsTable thead tr:first-child th { background-color: #2c3e50; color: white; font-weight: bold; text-align: center; }
-        #resultsTable thead tr:nth-child(2) th { background-color: #34495e; color: white; font-size: 0.9em; }
-        .submitter-header { background-color: #3498db !important; }
-        .model-header { background-color: #3498db !important; }
-        .bandwidth-header { background-color: #27ae60 !important; }
-        .quality-header { background-color: #103c88 !important; }
-        .harness-timing-header { background-color: #e67e22 !important; }
-        .server-timing-header { background-color: #9b59b6 !important; }
-        #resultsTable tbody tr:nth-child(odd) { background-color: #ecf0f1; }
-        #resultsTable tbody tr:nth-child(even) { background-color: #ffffff; }
-        .divider { width: 3px; padding: 0 !important; background-color: #000 !important; }
-        .dt-buttons { margin-bottom: 10px; }
-    </style>
+    <meta charset="utf-8">
+    <title>FHE Benchmarking Results - Fetch by Similarity (Fetch payloads) (Small)</title>
+    <meta http-equiv="refresh" content="0; url=Fetch.html#small">
+    <link rel="canonical" href="Fetch.html#small">
+    <script>location.replace("Fetch.html#small");</script>
 </head>
 <body>
-    <h1>FHE Benchmarking Results - Fetch by Similarity (Fetch - Small)</h1>
-    
-    <table id="resultsTable" class="display">
-        <thead>
-            <tr>
-                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="11">Timing (harness)</th> <th class="divider"></th> <th colspan="11">Timing (server)</th>
-            </tr>
-            <tr><th id="col0" class="submitter-header" title="Submitter Name">Name</th>
-    <th id="col1" class="submitter-header" title="Submission Date">Date</th>
-    <th id="col2" class="submitter-header" title="Platform">Env</th>
-    <th id="col3" class="submitter-header" title="Remote/Local">R/L</th>
-    <th id="col4" class="divider"></th>
-    <th id="col5" class="bandwidth-header" title="Size of keys">Keys</th>
-    <th id="col6" class="bandwidth-header" title="Encrypted database size">DB</th>
-    <th id="col7" class="bandwidth-header" title="Encrypted query size">Query</th>
-    <th id="col8" class="bandwidth-header" title="Encrypted results size">Result</th>
-    <th id="col9" class="divider"></th>
-    <th id="col10" class="harness-timing-header" title="Total Time">Total</th>
-    <th id="col11" class="harness-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col12" class="harness-timing-header" title="Dataset preprocessing">DB Prep</th>
-    <th id="col13" class="harness-timing-header" title="Key Generation">Keygen</th>
-    <th id="col14" class="harness-timing-header" title="Dataset encoding and encryption">DB Enc</th>
-    <th id="col15" class="harness-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
-    <th id="col16" class="harness-timing-header" title="Query generation">Q Gen</th>
-    <th id="col17" class="harness-timing-header" title="Query preprocessing">Q Prep</th>
-    <th id="col18" class="harness-timing-header" title="Query encryption">Q Enc</th>
-    <th id="col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-    <th id="col21" class="divider"></th>
-    <th id="col22" class="server-timing-header" title="Total Time">Total</th>
-    <th id="col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col24" class="server-timing-header" title="Dataset preprocessing">DB Prep</th>
-    <th id="col25" class="server-timing-header" title="Key Generation">Keygen</th>
-    <th id="col26" class="server-timing-header" title="Dataset encoding and encryption">DB Enc</th>
-    <th id="col27" class="server-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
-    <th id="col28" class="server-timing-header" title="Query generation">Q Gen</th>
-    <th id="col29" class="server-timing-header" title="Query preprocessing">Q Prep</th>
-    <th id="col30" class="server-timing-header" title="Query encryption">Q Enc</th>
-    <th id="col31" class="server-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col32" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><a href="https://github.com/fhe-benchmarking/fetch-by-similarity">Reference</a></td><td>2026&#8209;02&#8209;13 22:21:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>2.4G</td><td>5.6G</td><td>24M</td><td>2M</td><td class="divider"></td><td>1.9015m</td><td>359ms</td><td>2.3ms</td><td>3.851s</td><td>32.8s</td><td>4ms</td><td>256.5ms</td><td>2.2333ms</td><td>357.4ms</td><td>1.27m</td><td>259.5ms</td><td class="divider"></td><td>1.2611m</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.2333m</td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/Lattica-ai/fetch-by-similarity">Lattica-ai</a></td><td>2026&#8209;02&#8209;23 21:49:44</td><td>GPU</td><td>R</td><td class="divider"></td><td>1.1G</td><td>2.8G</td><td>12M</td><td></td><td class="divider"></td><td>3.3609m</td><td>529.2ms</td><td>1.6499s</td><td>20.8s</td><td>54.44s</td><td>200us</td><td>322.1ms</td><td>200us</td><td>2.2528s</td><td>2.7835s</td><td>3.9181s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>817ms</td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/Lattica-ai/fetch-by-similarity">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 11:20:43</td><td>GPU</td><td>R</td><td class="divider"></td><td>672M</td><td>2.3G</td><td>9M</td><td>3M</td><td class="divider"></td><td>2.7004m</td><td>519.3ms</td><td>1.648s</td><td>12.53s</td><td>53.7s</td><td>200us</td><td>319.6ms</td><td>200us</td><td>2.074s</td><td>2.2116s</td><td>3.8003s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>284ms</td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/CryptoLabInc/fhe-benchmark-fetch-by-similarity">CryptoLab Inc.</a></td><td>2026&#8209;06&#8209;26 00:30:11</td><td>GPU</td><td>L</td><td class="divider"></td><td>3G</td><td>128M</td><td>64K</td><td>3M</td><td class="divider"></td><td>7.7625s</td><td>243ms</td><td>74.8ms</td><td>3.5881s</td><td>494.8ms</td><td>3.0448s</td><td>117.5ms</td><td>46.63ms</td><td>21.23ms</td><td>42.1ms</td><td>89.43ms</td><td class="divider"></td><td>19.42ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>14.84ms</td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/FastHE-Search/fetch-by-similarity">NYU/LG</a></td><td>2026&#8209;11&#8209;06 16:21:43</td><td>GPU</td><td>L</td><td class="divider"></td><td>726.5M</td><td>358M</td><td>1.4M</td><td>5M</td><td class="divider"></td><td>3.9749s</td><td>428.9ms</td><td>22.4ms</td><td>1.2275s</td><td>400.2ms</td><td>1.6345s</td><td>198.6ms</td><td>22.2ms</td><td>12.6ms</td><td>18.53ms</td><td>9.5333ms</td><td class="divider"></td><td>16.81ms</td><td></td><td></td><td></td><td></td><td>1.598s</td><td></td><td></td><td></td><td>9.3137ms</td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/Lattica-ai/fetch-by-similarity">Lattica-ai</a></td><td>2026&#8209;11&#8209;29 10:39:26</td><td>GPU</td><td>R</td><td class="divider"></td><td>156M</td><td>473M</td><td>1.8M</td><td>1M</td><td class="divider"></td><td>28.04s</td><td>261.2ms</td><td>800.5ms</td><td>1.3383s</td><td>2.045s</td><td>200us</td><td>125.9ms</td><td>767.3ms</td><td>888.9ms</td><td>1.7141s</td><td>1.6303s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>6.1ms</td><td></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <script>
-        $(document).ready(function() {
-            $('#resultsTable').DataTable({
-                dom: 'Bfrtip',
-                buttons: [{
-                    extend: 'colvis',
-                    columns: ':not(.no-toggle)'
-                }],
-                columnDefs: [
-                    { targets: [11, 12, 15, 16, 17, 20, 23, 24, 25, 26, 27, 28, 29, 30, 32], visible: false },
-                    { targets: [0, 1, 2, 3, 4, 6, 9, 10, 21], className: 'no-toggle' },
-                    { targets: [4, 9, 21], orderable: false, searchable: false, className: 'divider' }
-                ],
-                pageLength: 25,
-                order: [[1, 'desc']]
-            });
-        });
-    </script>
+    <p>These results have moved to <a href="Fetch.html#small">Fetch.html#small</a>.</p>
 </body>
 </html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>FHE Benchmarking Results - Fetch by Similarity (Count matches)</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 8px; }
+        .back-link { display: inline-block; margin: 8px 0; color: #2c3e50; }
+        .jump-links { margin-bottom: 8px; }
+        .results-section { margin-top: 32px; }
+        .results-section h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+        .results-table { border-collapse: collapse; }
+        .results-table th, .results-table td { padding: 4px 8px; }
+        .results-table thead tr:first-child th { background-color: #2c3e50; color: white; font-weight: bold; text-align: center; }
+        .results-table thead tr:nth-child(2) th { background-color: #34495e; color: white; font-size: 0.9em; }
+        .submitter-header { background-color: #3498db !important; }
+        .model-header { background-color: #3498db !important; }
+        .bandwidth-header { background-color: #27ae60 !important; }
+        .quality-header { background-color: #103c88 !important; }
+        .harness-timing-header { background-color: #e67e22 !important; }
+        .server-timing-header { background-color: #9b59b6 !important; }
+        .results-table tbody tr:nth-child(odd) { background-color: #ecf0f1; }
+        .results-table tbody tr:nth-child(even) { background-color: #ffffff; }
+        .divider { width: 3px; padding: 0 !important; background-color: #000 !important; }
+        .dt-buttons { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="index.html">&larr; Back to Fetch-by-Similarity</a>
+    <h1>FHE Benchmarking Results - Fetch by Similarity (Count matches)</h1>
+    <nav class="jump-links">Jump to: <a href="#small">Small</a> | <a href="#medium">Medium</a> | <a href="#large">Large</a></nav>
+
+    <section id="small" class="results-section">
+    <h2>Small</h2>
+    <table id="results-small" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="11">Timing (harness)</th> <th class="divider"></th> <th colspan="11">Timing (server)</th>
+            </tr>
+            <tr><th id="small-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="small-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="small-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="small-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="small-col4" class="divider"></th>
+    <th id="small-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="small-col6" class="bandwidth-header" title="Encrypted database size">DB</th>
+    <th id="small-col7" class="bandwidth-header" title="Encrypted query size">Query</th>
+    <th id="small-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="small-col9" class="divider"></th>
+    <th id="small-col10" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="small-col11" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="small-col12" class="harness-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="small-col13" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="small-col14" class="harness-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="small-col15" class="harness-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="small-col16" class="harness-timing-header" title="Query generation">Q Gen</th>
+    <th id="small-col17" class="harness-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="small-col18" class="harness-timing-header" title="Query encryption">Q Enc</th>
+    <th id="small-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="small-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="small-col21" class="divider"></th>
+    <th id="small-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="small-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="small-col24" class="server-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="small-col25" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="small-col26" class="server-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="small-col27" class="server-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="small-col28" class="server-timing-header" title="Query generation">Q Gen</th>
+    <th id="small-col29" class="server-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="small-col30" class="server-timing-header" title="Query encryption">Q Enc</th>
+    <th id="small-col31" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="small-col32" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/fetch-by-similarity">Reference</a></td><td>2026&#8209;02&#8209;13 22:21:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>2.6G</td><td>5.6G</td><td>24M</td><td>13M</td><td class="divider"></td><td>1.4632m</td><td>353.5ms</td><td>2.5ms</td><td>2.9793s</td><td>32.87s</td><td>4.1ms</td><td>270.8ms</td><td>2.1667ms</td><td>460.4ms</td><td>50.57s</td><td>287.7ms</td><td class="divider"></td><td>50s</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>48s</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/fhe-benchmark-fetch-by-similarity">CryptoLab Inc.</a></td><td>2026&#8209;06&#8209;26 00:30:11</td><td>GPU</td><td>L</td><td class="divider"></td><td>3G</td><td>128M</td><td>64K</td><td>1M</td><td class="divider"></td><td>7.8516s</td><td>235.5ms</td><td>74.2ms</td><td>3.6036s</td><td>572.7ms</td><td>3.0614s</td><td>116.3ms</td><td>46.53ms</td><td>20.63ms</td><td>40.03ms</td><td>80.7ms</td><td class="divider"></td><td>16.64ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>14.49ms</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/FastHE-Search/fetch-by-similarity">NYU/LG</a></td><td>2026&#8209;11&#8209;06 16:21:43</td><td>GPU</td><td>L</td><td class="divider"></td><td>416M</td><td>320M</td><td>1.3M</td><td>1M</td><td class="divider"></td><td>3.3919s</td><td>424.3ms</td><td>22.5ms</td><td>843.1ms</td><td>358.5ms</td><td>1.4898s</td><td>196.3ms</td><td>21.8ms</td><td>11.83ms</td><td>15.13ms</td><td>8.6667ms</td><td class="divider"></td><td>13.38ms</td><td></td><td></td><td></td><td></td><td>1.4539s</td><td></td><td></td><td></td><td>8.8243ms</td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="medium" class="results-section">
+    <h2>Medium</h2>
+    <table id="results-medium" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="11">Timing (harness)</th> <th class="divider"></th> <th colspan="11">Timing (server)</th>
+            </tr>
+            <tr><th id="medium-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="medium-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="medium-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="medium-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="medium-col4" class="divider"></th>
+    <th id="medium-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="medium-col6" class="bandwidth-header" title="Encrypted database size">DB</th>
+    <th id="medium-col7" class="bandwidth-header" title="Encrypted query size">Query</th>
+    <th id="medium-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="medium-col9" class="divider"></th>
+    <th id="medium-col10" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="medium-col11" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="medium-col12" class="harness-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="medium-col13" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="medium-col14" class="harness-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="medium-col15" class="harness-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="medium-col16" class="harness-timing-header" title="Query generation">Q Gen</th>
+    <th id="medium-col17" class="harness-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="medium-col18" class="harness-timing-header" title="Query encryption">Q Enc</th>
+    <th id="medium-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="medium-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="medium-col21" class="divider"></th>
+    <th id="medium-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="medium-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="medium-col24" class="server-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="medium-col25" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="medium-col26" class="server-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="medium-col27" class="server-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="medium-col28" class="server-timing-header" title="Query generation">Q Gen</th>
+    <th id="medium-col29" class="server-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="medium-col30" class="server-timing-header" title="Query encryption">Q Enc</th>
+    <th id="medium-col31" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="medium-col32" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/fetch-by-similarity">Reference</a></td><td>2026&#8209;02&#8209;13 22:21:16</td><td>CPU</td><td>L</td><td class="divider"></td><td>2.9G</td><td>171.5G</td><td>24M</td><td>13M</td><td class="divider"></td><td>30.59m</td><td>6.3587s</td><td>2.9ms</td><td>3.0731s</td><td>16.38m</td><td>13ms</td><td>410.1ms</td><td>2.3667ms</td><td>362.9ms</td><td>14.04m</td><td>285.2ms</td><td class="divider"></td><td>14.02m</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>13.99m</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/fhe-benchmark-fetch-by-similarity">CryptoLab Inc.</a></td><td>2026&#8209;06&#8209;26 00:30:11</td><td>GPU</td><td>L</td><td class="divider"></td><td>3G</td><td>4G</td><td>64K</td><td>1M</td><td class="divider"></td><td>28.9s</td><td>4.758s</td><td>827.7ms</td><td>3.6968s</td><td>14.75s</td><td>4.2849s</td><td>234.5ms</td><td>48.4ms</td><td>24.23ms</td><td>191.7ms</td><td>81.03ms</td><td class="divider"></td><td>167.6ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>164.5ms</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/FastHE-Search/fetch-by-similarity">NYU/LG</a></td><td>2026&#8209;11&#8209;06 16:21:43</td><td>GPU</td><td>L</td><td class="divider"></td><td>325M</td><td>9G</td><td>1.1M</td><td>1M</td><td class="divider"></td><td>17.38s</td><td>8.624s</td><td>23.9ms</td><td>713.3ms</td><td>4.5612s</td><td>2.9611s</td><td>370ms</td><td>22.23ms</td><td>10.47ms</td><td>83.13ms</td><td>8.4ms</td><td class="divider"></td><td>81.45ms</td><td></td><td></td><td></td><td></td><td>2.9226s</td><td></td><td></td><td></td><td>77.07ms</td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="large" class="results-section">
+    <h2>Large</h2>
+    <table id="results-large" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="4">Bandwidth</th> <th class="divider"></th> <th colspan="11">Timing (harness)</th> <th class="divider"></th> <th colspan="11">Timing (server)</th>
+            </tr>
+            <tr><th id="large-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="large-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="large-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="large-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="large-col4" class="divider"></th>
+    <th id="large-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="large-col6" class="bandwidth-header" title="Encrypted database size">DB</th>
+    <th id="large-col7" class="bandwidth-header" title="Encrypted query size">Query</th>
+    <th id="large-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="large-col9" class="divider"></th>
+    <th id="large-col10" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="large-col11" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="large-col12" class="harness-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="large-col13" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="large-col14" class="harness-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="large-col15" class="harness-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="large-col16" class="harness-timing-header" title="Query generation">Q Gen</th>
+    <th id="large-col17" class="harness-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="large-col18" class="harness-timing-header" title="Query encryption">Q Enc</th>
+    <th id="large-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="large-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="large-col21" class="divider"></th>
+    <th id="large-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="large-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="large-col24" class="server-timing-header" title="Dataset preprocessing">DB Prep</th>
+    <th id="large-col25" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="large-col26" class="server-timing-header" title="Dataset encoding and encryption">DB Enc</th>
+    <th id="large-col27" class="server-timing-header" title="Encrypted dataset preprocessing">Enc Prep</th>
+    <th id="large-col28" class="server-timing-header" title="Query generation">Q Gen</th>
+    <th id="large-col29" class="server-timing-header" title="Query preprocessing">Q Prep</th>
+    <th id="large-col30" class="server-timing-header" title="Query encryption">Q Enc</th>
+    <th id="large-col31" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="large-col32" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/FastHE-Search/fetch-by-similarity">NYU/LG</a></td><td>2026&#8209;11&#8209;06 16:21:43</td><td>GPU</td><td>L</td><td class="divider"></td><td>362M</td><td>382.5G</td><td>1.3M</td><td>1M</td><td class="divider"></td><td>7.6967m</td><td>4.1404m</td><td>23.9ms</td><td>769.7ms</td><td>3.1112m</td><td>17.75s</td><td>7.3564s</td><td>22.37ms</td><td>11.7ms</td><td>761.6ms</td><td>8.5ms</td><td class="divider"></td><td>759.9ms</td><td></td><td></td><td></td><td></td><td>17.71s</td><td></td><td></td><td></td><td>754ms</td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <p>
+    <a class="back-link" href="index.html">&larr; Back to Fetch-by-Similarity</a>
+    </p>
+
+    <script>
+        var RESULTS_TABLES = [
+            { id: 'results-small', hidden: [11, 12, 15, 16, 17, 20, 23, 24, 25, 26, 27, 28, 29, 30, 32], fixed: [0, 1, 2, 3, 4, 6, 9, 10, 21], dividers: [4, 9, 21] },
+            { id: 'results-medium', hidden: [11, 12, 15, 16, 17, 20, 23, 24, 25, 26, 27, 28, 29, 30, 32], fixed: [0, 1, 2, 3, 4, 6, 9, 10, 21], dividers: [4, 9, 21] },
+            { id: 'results-large', hidden: [11, 12, 15, 16, 17, 20, 23, 24, 25, 26, 27, 28, 29, 30, 32], fixed: [0, 1, 2, 3, 4, 6, 9, 10, 21], dividers: [4, 9, 21] }
+        ];
+        $(document).ready(function() {
+            RESULTS_TABLES.forEach(function(t) {
+                $('#' + t.id).DataTable({
+                    dom: 'Bfrtip',
+                    buttons: [{
+                        extend: 'colvis',
+                        columns: ':not(.no-toggle)'
+                    }],
+                    columnDefs: [
+                        { targets: t.hidden, visible: false },
+                        { targets: t.fixed, className: 'no-toggle' },
+                        { targets: t.dividers, orderable: false, searchable: false, className: 'divider' }
+                    ],
+                    pageLength: 25,
+                    order: [[1, 'desc']]
+                });
+            });
+            // Building the tables changes the page layout, so scroll again to the requested table.
+            var target = location.hash && document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+        });
+    </script>
+</body>
+</html>

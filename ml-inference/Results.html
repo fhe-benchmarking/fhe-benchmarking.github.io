@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>FHE Benchmarking Results - MNIST Inference</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 8px; }
+        .back-link { display: inline-block; margin: 8px 0; color: #2c3e50; }
+        .jump-links { margin-bottom: 8px; }
+        .results-section { margin-top: 32px; }
+        .results-section h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+        .results-table { border-collapse: collapse; }
+        .results-table th, .results-table td { padding: 4px 8px; }
+        .results-table thead tr:first-child th { background-color: #2c3e50; color: white; font-weight: bold; text-align: center; }
+        .results-table thead tr:nth-child(2) th { background-color: #34495e; color: white; font-size: 0.9em; }
+        .submitter-header { background-color: #3498db !important; }
+        .model-header { background-color: #3498db !important; }
+        .bandwidth-header { background-color: #27ae60 !important; }
+        .quality-header { background-color: #103c88 !important; }
+        .harness-timing-header { background-color: #e67e22 !important; }
+        .server-timing-header { background-color: #9b59b6 !important; }
+        .results-table tbody tr:nth-child(odd) { background-color: #ecf0f1; }
+        .results-table tbody tr:nth-child(even) { background-color: #ffffff; }
+        .divider { width: 3px; padding: 0 !important; background-color: #000 !important; }
+        .dt-buttons { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="index.html">&larr; Back to MNIST Inference</a>
+    <h1>FHE Benchmarking Results - MNIST Inference</h1>
+    <nav class="jump-links">Jump to: <a href="#single">Single</a> | <a href="#small">Small</a> | <a href="#medium">Medium</a> | <a href="#large">Large</a></nav>
+
+    <section id="single" class="results-section">
+    <h2>Single</h2>
+    <table id="results-single" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="5">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="9">Timing (server)</th>
+            </tr>
+            <tr><th id="single-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="single-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="single-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="single-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="single-col4" class="model-header" title="Model name">Model</th>
+    <th id="single-col5" class="divider"></th>
+    <th id="single-col6" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="single-col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
+    <th id="single-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="single-col9" class="divider"></th>
+    <th id="single-col10" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="single-col11" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="single-col12" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="single-col13" class="harness-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="single-col14" class="harness-timing-header" title="Input generation">Input Gen</th>
+    <th id="single-col15" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="single-col16" class="harness-timing-header" title="Input encryption">Input Enc</th>
+    <th id="single-col17" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="single-col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="single-col19" class="divider"></th>
+    <th id="single-col20" class="server-timing-header" title="Total Time">Total</th>
+    <th id="single-col21" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="single-col22" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="single-col23" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="single-col24" class="server-timing-header" title="Input generation">Input Gen</th>
+    <th id="single-col25" class="server-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="single-col26" class="server-timing-header" title="Input encryption">Input Enc</th>
+    <th id="single-col27" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="single-col28" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;02&#8209;23 16:49:29</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>113M</td><td>256.1K</td><td>256.1K</td><td class="divider"></td><td>26.79s</td><td>7.3174s</td><td>3.404s</td><td>200us</td><td>2.5856s</td><td>1.6016s</td><td>1.6353s</td><td>1.8656s</td><td>1.6942s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>48.33ms</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 08:42:44</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>46M</td><td>128.1K</td><td>128.1K</td><td class="divider"></td><td>24.45s</td><td>7.1235s</td><td>2.1834s</td><td>200us</td><td>2.5703s</td><td>1.5982s</td><td>1.6326s</td><td>1.8617s</td><td>1.6477s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>15.33ms</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/ml-inference/tree/CryptoLabInc">CryptoLab Inc.</a></td><td>2026&#8209;09&#8209;07 06:57:38</td><td>GPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>108.5K</td><td>51.2M</td><td>350.1K</td><td class="divider"></td><td>7.2068s</td><td>3.7867s</td><td>147.5ms</td><td>79.2ms</td><td>1.84s</td><td>62.93ms</td><td>496.9ms</td><td>417.4ms</td><td>313.3ms</td><td class="divider"></td><td>89.41ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td>567us</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/JianmingTONG/ml-inference">Jianming Tong</a></td><td>2026&#8209;09&#8209;20 01:28:12</td><td>TPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>3M</td><td>1M</td><td>261.5K</td><td class="divider"></td><td>2.6335m</td><td>4.5232s</td><td>3.108s</td><td>2.3846m</td><td>1.937s</td><td>86.93ms</td><td>2.7395s</td><td>147.6ms</td><td>2.3066s</td><td class="divider"></td><td>54.87ms</td><td></td><td></td><td>2.333m</td><td></td><td></td><td></td><td>35ms</td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/lenet5-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 19:00:55</td><td>CPU</td><td>L</td><td>lenet5</td><td class="divider"></td><td>7.4G</td><td>14.5M</td><td>1.5M</td><td class="divider"></td><td>26.45s</td><td>2.8414s</td><td>4.6498s</td><td>9.2ms</td><td>1.5294s</td><td>2.8ms</td><td>130.2ms</td><td>16.97s</td><td>322.7ms</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/mlp-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 18:59:14</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>707.9M</td><td>3.8M</td><td>769.8K</td><td class="divider"></td><td>8.9187s</td><td>5.1566s</td><td>822.4ms</td><td>18.2ms</td><td>1.5749s</td><td>3.0667ms</td><td>32.97ms</td><td>1.2873s</td><td>21.37ms</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/ml-inference">Reference</a></td><td>2026&#8209;02&#8209;20 03:38:16</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>1G</td><td>5M</td><td>1M</td><td class="divider"></td><td>15.57s</td><td>4.7884s</td><td>975.1ms</td><td>3.7ms</td><td>1.9934s</td><td>3.5ms</td><td>92.47ms</td><td>7.6306s</td><td>83.93ms</td><td class="divider"></td><td>6.48s</td><td></td><td></td><td></td><td></td><td></td><td></td><td>6.48s</td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="small" class="results-section">
+    <h2>Small Batch - 100</h2>
+    <table id="results-small" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="5">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="1">Quality</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="9">Timing (server)</th>
+            </tr>
+            <tr><th id="small-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="small-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="small-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="small-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="small-col4" class="model-header" title="Model name">Model</th>
+    <th id="small-col5" class="divider"></th>
+    <th id="small-col6" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="small-col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
+    <th id="small-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="small-col9" class="divider"></th>
+    <th id="small-col10" class="quality-header" title="Result Accuracy (if applicable)">Accuracy</th>
+    <th id="small-col11" class="divider"></th>
+    <th id="small-col12" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="small-col13" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="small-col14" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="small-col15" class="harness-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="small-col16" class="harness-timing-header" title="Input generation">Input Gen</th>
+    <th id="small-col17" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="small-col18" class="harness-timing-header" title="Input encryption">Input Enc</th>
+    <th id="small-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="small-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="small-col21" class="divider"></th>
+    <th id="small-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="small-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="small-col24" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="small-col25" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="small-col26" class="server-timing-header" title="Input generation">Input Gen</th>
+    <th id="small-col27" class="server-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="small-col28" class="server-timing-header" title="Input encryption">Input Enc</th>
+    <th id="small-col29" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="small-col30" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="small-col31" class="server-timing-header" title="Server-reported I/O time">I/O</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;02&#8209;23 16:49:29</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>16.5M</td><td>196M</td><td>2.5M</td><td class="divider"></td><td>0.94</td><td class="divider"></td><td>31.52s</td><td>7.1059s</td><td>1.8748s</td><td>200us</td><td>2.6519s</td><td>1.6481s</td><td>5.0716s</td><td>3.5294s</td><td>2.2439s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>615ms</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 08:42:44</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>7.3M</td><td>98M</td><td>1.3M</td><td class="divider"></td><td>0.94</td><td class="divider"></td><td>27.99s</td><td>7.0467s</td><td>1.7335s</td><td>200us</td><td>2.6087s</td><td>1.6324s</td><td>3.1283s</td><td>2.4577s</td><td>1.9247s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>215.7ms</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/ml-inference/tree/CryptoLabInc">CryptoLab Inc.</a></td><td>2026&#8209;09&#8209;07 06:57:38</td><td>GPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>108.5K</td><td>51.2M</td><td>350.1K</td><td class="divider"></td><td>0.98</td><td class="divider"></td><td>8.9253s</td><td>3.6487s</td><td>141.1ms</td><td>65ms</td><td>1.9072s</td><td>94ms</td><td>526ms</td><td>441.2ms</td><td>301.8ms</td><td class="divider"></td><td>92.11ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td>568.3us</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/JianmingTONG/ml-inference">Jianming Tong</a></td><td>2026&#8209;09&#8209;20 01:28:12</td><td>TPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>3M</td><td>100.2M</td><td>25.2M</td><td class="divider"></td><td>0.96</td><td class="divider"></td><td>3.1452m</td><td>4.3562s</td><td>3.04s</td><td>2.602m</td><td>1.9235s</td><td>100.4ms</td><td>13.31s</td><td>1.0377s</td><td>6.7937s</td><td class="divider"></td><td>943.9ms</td><td></td><td></td><td>2.3397m</td><td></td><td></td><td></td><td>442.7ms</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/lenet5-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 19:00:55</td><td>CPU</td><td>L</td><td>lenet5</td><td class="divider"></td><td>7.4G</td><td>1.4G</td><td>150.2M</td><td class="divider"></td><td>1</td><td class="divider"></td><td>9.6229m</td><td>3.0863s</td><td>4.5686s</td><td>8.9ms</td><td>1.5617s</td><td>4ms</td><td>4.0855s</td><td>9.3517m</td><td>1.4418s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/mlp-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 18:59:14</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>707.9M</td><td>375.3M</td><td>75.2M</td><td class="divider"></td><td>0.98</td><td class="divider"></td><td>1.212m</td><td>2.8761s</td><td>739.8ms</td><td>2.9ms</td><td>1.5892s</td><td>2.3ms</td><td>1.0867s</td><td>1.0749m</td><td>459.3ms</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/ml-inference">Reference</a></td><td>2026&#8209;02&#8209;20 03:38:16</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>1G</td><td>500.3M</td><td>100.2M</td><td class="divider"></td><td>0.96</td><td class="divider"></td><td>11.42m</td><td>4.1259s</td><td>966.1ms</td><td>3.7ms</td><td>2.0002s</td><td>22.13ms</td><td>3.0613s</td><td>10.76m</td><td>2.5396s</td><td class="divider"></td><td>10.55m</td><td></td><td></td><td></td><td></td><td></td><td></td><td>10.55m</td><td></td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="medium" class="results-section">
+    <h2>Medium Batch - 1000</h2>
+    <table id="results-medium" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="5">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="1">Quality</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="9">Timing (server)</th>
+            </tr>
+            <tr><th id="medium-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="medium-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="medium-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="medium-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="medium-col4" class="model-header" title="Model name">Model</th>
+    <th id="medium-col5" class="divider"></th>
+    <th id="medium-col6" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="medium-col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
+    <th id="medium-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="medium-col9" class="divider"></th>
+    <th id="medium-col10" class="quality-header" title="Result Accuracy (if applicable)">Accuracy</th>
+    <th id="medium-col11" class="divider"></th>
+    <th id="medium-col12" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="medium-col13" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="medium-col14" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="medium-col15" class="harness-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="medium-col16" class="harness-timing-header" title="Input generation">Input Gen</th>
+    <th id="medium-col17" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="medium-col18" class="harness-timing-header" title="Input encryption">Input Enc</th>
+    <th id="medium-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="medium-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="medium-col21" class="divider"></th>
+    <th id="medium-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="medium-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="medium-col24" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="medium-col25" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="medium-col26" class="server-timing-header" title="Input generation">Input Gen</th>
+    <th id="medium-col27" class="server-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="medium-col28" class="server-timing-header" title="Input encryption">Input Enc</th>
+    <th id="medium-col29" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="medium-col30" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="medium-col31" class="server-timing-header" title="Server-reported I/O time">I/O</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;02&#8209;23 16:49:29</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>16.5M</td><td>196M</td><td>2.5M</td><td class="divider"></td><td>0.972</td><td class="divider"></td><td>32.26s</td><td>7.3829s</td><td>1.8578s</td><td>200us</td><td>3.1782s</td><td>1.8901s</td><td>5.1136s</td><td>3.5153s</td><td>2.2483s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>605.3ms</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 08:42:44</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>7.3M</td><td>98M</td><td>1.3M</td><td class="divider"></td><td>0.972</td><td class="divider"></td><td>28.79s</td><td>7.0801s</td><td>1.7128s</td><td>200us</td><td>3.1457s</td><td>1.8944s</td><td>3.1177s</td><td>2.5179s</td><td>1.9247s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>214.7ms</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/ml-inference/tree/CryptoLabInc">CryptoLab Inc.</a></td><td>2026&#8209;09&#8209;07 06:57:38</td><td>GPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>108.5K</td><td>51.2M</td><td>350.1K</td><td class="divider"></td><td>0.989</td><td class="divider"></td><td>9.7656s</td><td>3.7987s</td><td>146.2ms</td><td>72.1ms</td><td>2.1127s</td><td>242.3ms</td><td>716.4ms</td><td>423.7ms</td><td>304.5ms</td><td class="divider"></td><td>86.93ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td>568us</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/JianmingTONG/ml-inference">Jianming Tong</a></td><td>2026&#8209;09&#8209;20 01:28:12</td><td>TPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>3M</td><td>1001.6M</td><td>251.5M</td><td class="divider"></td><td>0.976</td><td class="divider"></td><td>5.5266m</td><td>4.5696s</td><td>3.055s</td><td>2.5754m</td><td>2.223s</td><td>194.1ms</td><td>1.8085m</td><td>9.2594s</td><td>47.15s</td><td class="divider"></td><td>9.1644s</td><td></td><td></td><td>2.3482m</td><td></td><td></td><td></td><td>4.3393s</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/lenet5-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 19:00:55</td><td>CPU</td><td>L</td><td>lenet5</td><td class="divider"></td><td>7.4G</td><td>14.2G</td><td>1.5G</td><td class="divider"></td><td>0.993</td><td class="divider"></td><td>1.5623h</td><td>3.2025s</td><td>4.8299s</td><td>8.9ms</td><td>1.7419s</td><td>2.3ms</td><td>41.13s</td><td>1.5433h</td><td>16.03s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/stamcenter/ml-inference/tree/mlp-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 18:59:14</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>707.9M</td><td>3.7G</td><td>751.8M</td><td class="divider"></td><td>0.975</td><td class="divider"></td><td>11.01m</td><td>2.9896s</td><td>778.1ms</td><td>5.2ms</td><td>1.6575s</td><td>2.6667ms</td><td>10.62s</td><td>10.65m</td><td>4.4341s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/ml-inference">Reference</a></td><td>2026&#8209;02&#8209;20 03:38:16</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>1G</td><td>4.9G</td><td>1001.6M</td><td class="divider"></td><td>0.974</td><td class="divider"></td><td>1.8286h</td><td>4.2678s</td><td>966ms</td><td>3.9ms</td><td>2.0617s</td><td>186ms</td><td>35.93s</td><td>1.8091h</td><td>24.74s</td><td class="divider"></td><td>1.7744h</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.7744h</td><td></td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="large" class="results-section">
+    <h2>Large Batch - 10000</h2>
+    <table id="results-large" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="5">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="1">Quality</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="9">Timing (server)</th>
+            </tr>
+            <tr><th id="large-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="large-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="large-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="large-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="large-col4" class="model-header" title="Model name">Model</th>
+    <th id="large-col5" class="divider"></th>
+    <th id="large-col6" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="large-col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
+    <th id="large-col8" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="large-col9" class="divider"></th>
+    <th id="large-col10" class="quality-header" title="Result Accuracy (if applicable)">Accuracy</th>
+    <th id="large-col11" class="divider"></th>
+    <th id="large-col12" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="large-col13" class="harness-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="large-col14" class="harness-timing-header" title="Key Generation">Keygen</th>
+    <th id="large-col15" class="harness-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="large-col16" class="harness-timing-header" title="Input generation">Input Gen</th>
+    <th id="large-col17" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="large-col18" class="harness-timing-header" title="Input encryption">Input Enc</th>
+    <th id="large-col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
+    <th id="large-col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="large-col21" class="divider"></th>
+    <th id="large-col22" class="server-timing-header" title="Total Time">Total</th>
+    <th id="large-col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
+    <th id="large-col24" class="server-timing-header" title="Key Generation">Keygen</th>
+    <th id="large-col25" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
+    <th id="large-col26" class="server-timing-header" title="Input generation">Input Gen</th>
+    <th id="large-col27" class="server-timing-header" title="Input preprocessing">Input Prep</th>
+    <th id="large-col28" class="server-timing-header" title="Input encryption">Input Enc</th>
+    <th id="large-col29" class="server-timing-header" title="Encrypted computation">Compute</th>
+    <th id="large-col30" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+    <th id="large-col31" class="server-timing-header" title="Server-reported I/O time">I/O</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 08:42:44</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>7.3M</td><td>490M</td><td>6.3M</td><td class="divider"></td><td>0.966</td><td class="divider"></td><td>49.88s</td><td>7.0752s</td><td>1.7119s</td><td>200us</td><td>7.1978s</td><td>4.4686s</td><td>11.12s</td><td>6.2229s</td><td>3.0907s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.0503s</td><td></td><td></td>
+            </tr>
+            <tr>
+                <td><a href="https://github.com/CryptoLabInc/ml-inference/tree/CryptoLabInc">CryptoLab Inc.</a></td><td>2026&#8209;09&#8209;07 06:57:38</td><td>GPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>320.5K</td><td>242.5M</td><td>1.8M</td><td class="divider"></td><td>0.9796</td><td class="divider"></td><td>16.12s</td><td>3.7541s</td><td>145.4ms</td><td>71.4ms</td><td>3.7472s</td><td>1.4891s</td><td>3.1758s</td><td>484.8ms</td><td>361ms</td><td class="divider"></td><td>90ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.3173ms</td><td></td><td></td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <p>
+    <a class="back-link" href="index.html">&larr; Back to MNIST Inference</a>
+    </p>
+
+    <script>
+        var RESULTS_TABLES = [
+            { id: 'results-single', hidden: [11, 13, 15, 21, 22, 23, 24, 25, 26, 28], fixed: [0, 1, 2, 3, 5, 7, 9, 10, 19], dividers: [5, 9, 19] },
+            { id: 'results-small', hidden: [13, 17, 23, 24, 25, 26, 27, 28, 30], fixed: [0, 1, 2, 3, 5, 7, 9, 11, 12, 21], dividers: [5, 9, 11, 21] },
+            { id: 'results-medium', hidden: [13, 17, 23, 24, 25, 26, 27, 28, 30], fixed: [0, 1, 2, 3, 5, 7, 9, 11, 12, 21], dividers: [5, 9, 11, 21] },
+            { id: 'results-large', hidden: [13, 17, 23, 24, 25, 26, 27, 28, 30], fixed: [0, 1, 2, 3, 5, 7, 9, 11, 12, 21], dividers: [5, 9, 11, 21] }
+        ];
+        $(document).ready(function() {
+            RESULTS_TABLES.forEach(function(t) {
+                $('#' + t.id).DataTable({
+                    dom: 'Bfrtip',
+                    buttons: [{
+                        extend: 'colvis',
+                        columns: ':not(.no-toggle)'
+                    }],
+                    columnDefs: [
+                        { targets: t.hidden, visible: false },
+                        { targets: t.fixed, className: 'no-toggle' },
+                        { targets: t.dividers, orderable: false, searchable: false, className: 'divider' }
+                    ],
+                    pageLength: 25,
+                    order: [[1, 'desc']]
+                });
+            });
+            // Building the tables changes the page layout, so scroll again to the requested table.
+            var target = location.hash && document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+        });
+    </script>
+</body>
+</html>
