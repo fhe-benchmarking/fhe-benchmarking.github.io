@@ -1,115 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
     <title>FHE Benchmarking Results - MNIST Inference (Medium Batch - 1000)</title>
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 8px; }
-        #resultsTable { border-collapse: collapse; }
-        #resultsTable th, #resultsTable td { padding: 4px 8px; }
-        #resultsTable thead tr:first-child th { background-color: #2c3e50; color: white; font-weight: bold; text-align: center; }
-        #resultsTable thead tr:nth-child(2) th { background-color: #34495e; color: white; font-size: 0.9em; }
-        .submitter-header { background-color: #3498db !important; }
-        .model-header { background-color: #3498db !important; }
-        .bandwidth-header { background-color: #27ae60 !important; }
-        .quality-header { background-color: #103c88 !important; }
-        .harness-timing-header { background-color: #e67e22 !important; }
-        .server-timing-header { background-color: #9b59b6 !important; }
-        #resultsTable tbody tr:nth-child(odd) { background-color: #ecf0f1; }
-        #resultsTable tbody tr:nth-child(even) { background-color: #ffffff; }
-        .divider { width: 3px; padding: 0 !important; background-color: #000 !important; }
-        .dt-buttons { margin-bottom: 10px; }
-    </style>
+    <meta http-equiv="refresh" content="0; url=Results.html#medium">
+    <link rel="canonical" href="Results.html#medium">
+    <script>location.replace("Results.html#medium");</script>
 </head>
 <body>
-    <h1>FHE Benchmarking Results - MNIST Inference (Medium Batch - 1000)</h1>
-    
-    <table id="resultsTable" class="display">
-        <thead>
-            <tr>
-                <th colspan="5">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="1">Quality</th> <th class="divider"></th> <th colspan="9">Timing (harness)</th> <th class="divider"></th> <th colspan="9">Timing (server)</th>
-            </tr>
-            <tr><th id="col0" class="submitter-header" title="Submitter Name">Name</th>
-    <th id="col1" class="submitter-header" title="Submission Date">Date</th>
-    <th id="col2" class="submitter-header" title="Platform">Env</th>
-    <th id="col3" class="submitter-header" title="Remote/Local">R/L</th>
-    <th id="col4" class="model-header" title="Model name">Model</th>
-    <th id="col5" class="divider"></th>
-    <th id="col6" class="bandwidth-header" title="Size of keys">Keys</th>
-    <th id="col7" class="bandwidth-header" title="Encrypted Input size">Input</th>
-    <th id="col8" class="bandwidth-header" title="Encrypted results size">Result</th>
-    <th id="col9" class="divider"></th>
-    <th id="col10" class="quality-header" title="Result Accuracy (if applicable)">Accuracy</th>
-    <th id="col11" class="divider"></th>
-    <th id="col12" class="harness-timing-header" title="Total Time">Total</th>
-    <th id="col13" class="harness-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col14" class="harness-timing-header" title="Key Generation">Keygen</th>
-    <th id="col15" class="harness-timing-header" title="Encrypted model preprocessing">Model Prep</th>
-    <th id="col16" class="harness-timing-header" title="Input generation">Input Gen</th>
-    <th id="col17" class="harness-timing-header" title="Input preprocessing">Input Prep</th>
-    <th id="col18" class="harness-timing-header" title="Input encryption">Input Enc</th>
-    <th id="col19" class="harness-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col20" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-    <th id="col21" class="divider"></th>
-    <th id="col22" class="server-timing-header" title="Total Time">Total</th>
-    <th id="col23" class="server-timing-header" title="Dataset generation">DB Gen</th>
-    <th id="col24" class="server-timing-header" title="Key Generation">Keygen</th>
-    <th id="col25" class="server-timing-header" title="Encrypted model preprocessing">Model Prep</th>
-    <th id="col26" class="server-timing-header" title="Input generation">Input Gen</th>
-    <th id="col27" class="server-timing-header" title="Input preprocessing">Input Prep</th>
-    <th id="col28" class="server-timing-header" title="Input encryption">Input Enc</th>
-    <th id="col29" class="server-timing-header" title="Encrypted computation">Compute</th>
-    <th id="col30" class="server-timing-header" title="Result decryption and postprocessing">Decrypt</th>
-    <th id="col31" class="server-timing-header" title="Server-reported I/O time">I/O</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;02&#8209;23 16:49:29</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>16.5M</td><td>196M</td><td>2.5M</td><td class="divider"></td><td>0.972</td><td class="divider"></td><td>32.26s</td><td>7.3829s</td><td>1.8578s</td><td>200us</td><td>3.1782s</td><td>1.8901s</td><td>5.1136s</td><td>3.5153s</td><td>2.2483s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>605.3ms</td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/Lattica-ai/ml-inference">Lattica-ai</a></td><td>2026&#8209;05&#8209;25 08:42:44</td><td>GPU</td><td>R</td><td>mlp</td><td class="divider"></td><td>7.3M</td><td>98M</td><td>1.3M</td><td class="divider"></td><td>0.972</td><td class="divider"></td><td>28.79s</td><td>7.0801s</td><td>1.7128s</td><td>200us</td><td>3.1457s</td><td>1.8944s</td><td>3.1177s</td><td>2.5179s</td><td>1.9247s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>214.7ms</td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/CryptoLabInc/ml-inference/tree/CryptoLabInc">CryptoLab Inc.</a></td><td>2026&#8209;09&#8209;07 06:57:38</td><td>GPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>108.5K</td><td>51.2M</td><td>350.1K</td><td class="divider"></td><td>0.989</td><td class="divider"></td><td>9.7656s</td><td>3.7987s</td><td>146.2ms</td><td>72.1ms</td><td>2.1127s</td><td>242.3ms</td><td>716.4ms</td><td>423.7ms</td><td>304.5ms</td><td class="divider"></td><td>86.93ms</td><td></td><td></td><td></td><td></td><td></td><td></td><td>568us</td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/JianmingTONG/ml-inference">Jianming Tong</a></td><td>2026&#8209;09&#8209;20 01:28:12</td><td>TPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>3M</td><td>1001.6M</td><td>251.5M</td><td class="divider"></td><td>0.976</td><td class="divider"></td><td>5.5266m</td><td>4.5696s</td><td>3.055s</td><td>2.5754m</td><td>2.223s</td><td>194.1ms</td><td>1.8085m</td><td>9.2594s</td><td>47.15s</td><td class="divider"></td><td>9.1644s</td><td></td><td></td><td>2.3482m</td><td></td><td></td><td></td><td>4.3393s</td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/stamcenter/ml-inference/tree/lenet5-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 19:00:55</td><td>CPU</td><td>L</td><td>lenet5</td><td class="divider"></td><td>7.4G</td><td>14.2G</td><td>1.5G</td><td class="divider"></td><td>0.993</td><td class="divider"></td><td>1.5623h</td><td>3.2025s</td><td>4.8299s</td><td>8.9ms</td><td>1.7419s</td><td>2.3ms</td><td>41.13s</td><td>1.5433h</td><td>16.03s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/stamcenter/ml-inference/tree/mlp-submission">FHEON</a></td><td>2026&#8209;12&#8209;11 18:59:14</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>707.9M</td><td>3.7G</td><td>751.8M</td><td class="divider"></td><td>0.975</td><td class="divider"></td><td>11.01m</td><td>2.9896s</td><td>778.1ms</td><td>5.2ms</td><td>1.6575s</td><td>2.6667ms</td><td>10.62s</td><td>10.65m</td><td>4.4341s</td><td class="divider"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td><a href="https://github.com/fhe-benchmarking/ml-inference">Reference</a></td><td>2026&#8209;02&#8209;20 03:38:16</td><td>CPU</td><td>L</td><td>mlp</td><td class="divider"></td><td>1G</td><td>4.9G</td><td>1001.6M</td><td class="divider"></td><td>0.974</td><td class="divider"></td><td>1.8286h</td><td>4.2678s</td><td>966ms</td><td>3.9ms</td><td>2.0617s</td><td>186ms</td><td>35.93s</td><td>1.8091h</td><td>24.74s</td><td class="divider"></td><td>1.7744h</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.7744h</td><td></td><td></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <script>
-        $(document).ready(function() {
-            $('#resultsTable').DataTable({
-                dom: 'Bfrtip',
-                buttons: [{
-                    extend: 'colvis',
-                    columns: ':not(.no-toggle)'
-                }],
-                columnDefs: [
-                    { targets: [13, 17, 23, 24, 25, 26, 27, 28, 30], visible: false },
-                    { targets: [0, 1, 2, 3, 5, 7, 9, 11, 12, 21], className: 'no-toggle' },
-                    { targets: [5, 9, 11, 21], orderable: false, searchable: false, className: 'divider' }
-                ],
-                pageLength: 25,
-                order: [[1, 'desc']]
-            });
-        });
-    </script>
+    <p>These results have moved to <a href="Results.html#medium">Results.html#medium</a>.</p>
 </body>
 </html>

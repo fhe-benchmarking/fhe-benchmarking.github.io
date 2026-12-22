@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>FHE Benchmarking Results - Transciphering Maximum</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 8px; }
+        .back-link { display: inline-block; margin: 8px 0; color: #2c3e50; }
+        .jump-links { margin-bottom: 8px; }
+        .results-section { margin-top: 32px; }
+        .results-section h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+        .results-table { border-collapse: collapse; }
+        .results-table th, .results-table td { padding: 4px 8px; }
+        .results-table thead tr:first-child th { background-color: #2c3e50; color: white; font-weight: bold; text-align: center; }
+        .results-table thead tr:nth-child(2) th { background-color: #34495e; color: white; font-size: 0.9em; }
+        .submitter-header { background-color: #3498db !important; }
+        .model-header { background-color: #3498db !important; }
+        .bandwidth-header { background-color: #27ae60 !important; }
+        .quality-header { background-color: #103c88 !important; }
+        .harness-timing-header { background-color: #e67e22 !important; }
+        .server-timing-header { background-color: #9b59b6 !important; }
+        .results-table tbody tr:nth-child(odd) { background-color: #ecf0f1; }
+        .results-table tbody tr:nth-child(even) { background-color: #ffffff; }
+        .divider { width: 3px; padding: 0 !important; background-color: #000 !important; }
+        .dt-buttons { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="index.html">&larr; Back to Transciphering</a>
+    <h1>FHE Benchmarking Results - Transciphering Maximum</h1>
+    <nav class="jump-links">Jump to: <a href="#toy">Toy</a> | <a href="#small">Small</a> | <a href="#medium">Medium</a> | <a href="#large">Large</a></nav>
+
+    <section id="toy" class="results-section">
+    <h2>Toy - 8 values</h2>
+    <table id="results-toy" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="10">Timing (harness)</th>
+            </tr>
+            <tr><th id="toy-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="toy-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="toy-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="toy-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="toy-col4" class="divider"></th>
+    <th id="toy-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="toy-col6" class="bandwidth-header" title="Encrypted AES-encrypted dataset size">Dataset</th>
+    <th id="toy-col7" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="toy-col8" class="divider"></th>
+    <th id="toy-col9" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="toy-col10" class="harness-timing-header" title="Dataset generation, AES key generation and message encryption with AES">DB Gen</th>
+    <th id="toy-col11" class="harness-timing-header" title="Cleartext implementation">Cleartext</th>
+    <th id="toy-col12" class="harness-timing-header" title="Client side preprocessing">Client Prep</th>
+    <th id="toy-col13" class="harness-timing-header" title="FHE Key Generation">Keygen</th>
+    <th id="toy-col14" class="harness-timing-header" title="AES key encoding and encryption">AES Key Enc</th>
+    <th id="toy-col15" class="harness-timing-header" title="(Encrypted) dataset preprocessing">DB Prep</th>
+    <th id="toy-col16" class="harness-timing-header" title="Encrypted AES decryption (transciphering)">AES Decrypt</th>
+    <th id="toy-col17" class="harness-timing-header" title="Encrypted computation of mini workload">Compute</th>
+    <th id="toy-col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/transciphering">Reference</a></td><td>2026&#8209;08&#8209;18 12:27:25</td><td>CPU</td><td>L</td><td class="divider"></td><td>115.6M</td><td>27.8M</td><td>260.2K</td><td class="divider"></td><td>45.26s</td><td>102.2ms</td><td>38.5ms</td><td>700us</td><td>3.1977s</td><td>118.5ms</td><td>2.7ms</td><td>34.55s</td><td>7.2536s</td><td>1.1667ms</td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="small" class="results-section">
+    <h2>Small - 128 values</h2>
+    <table id="results-small" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="10">Timing (harness)</th>
+            </tr>
+            <tr><th id="small-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="small-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="small-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="small-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="small-col4" class="divider"></th>
+    <th id="small-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="small-col6" class="bandwidth-header" title="Encrypted AES-encrypted dataset size">Dataset</th>
+    <th id="small-col7" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="small-col8" class="divider"></th>
+    <th id="small-col9" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="small-col10" class="harness-timing-header" title="Dataset generation, AES key generation and message encryption with AES">DB Gen</th>
+    <th id="small-col11" class="harness-timing-header" title="Cleartext implementation">Cleartext</th>
+    <th id="small-col12" class="harness-timing-header" title="Client side preprocessing">Client Prep</th>
+    <th id="small-col13" class="harness-timing-header" title="FHE Key Generation">Keygen</th>
+    <th id="small-col14" class="harness-timing-header" title="AES key encoding and encryption">AES Key Enc</th>
+    <th id="small-col15" class="harness-timing-header" title="(Encrypted) dataset preprocessing">DB Prep</th>
+    <th id="small-col16" class="harness-timing-header" title="Encrypted AES decryption (transciphering)">AES Decrypt</th>
+    <th id="small-col17" class="harness-timing-header" title="Encrypted computation of mini workload">Compute</th>
+    <th id="small-col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/transciphering">Reference</a></td><td>2026&#8209;08&#8209;18 12:27:25</td><td>CPU</td><td>L</td><td class="divider"></td><td>115.6M</td><td>24.3M</td><td>260.2K</td><td class="divider"></td><td>2.7986m</td><td>103.6ms</td><td>39.4ms</td><td>700us</td><td>3.1977s</td><td>285.1ms</td><td>3ms</td><td>36.79s</td><td>2.1249m</td><td>1.1667ms</td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="medium" class="results-section">
+    <h2>Medium - 2048 values</h2>
+    <table id="results-medium" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="10">Timing (harness)</th>
+            </tr>
+            <tr><th id="medium-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="medium-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="medium-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="medium-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="medium-col4" class="divider"></th>
+    <th id="medium-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="medium-col6" class="bandwidth-header" title="Encrypted AES-encrypted dataset size">Dataset</th>
+    <th id="medium-col7" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="medium-col8" class="divider"></th>
+    <th id="medium-col9" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="medium-col10" class="harness-timing-header" title="Dataset generation, AES key generation and message encryption with AES">DB Gen</th>
+    <th id="medium-col11" class="harness-timing-header" title="Cleartext implementation">Cleartext</th>
+    <th id="medium-col12" class="harness-timing-header" title="Client side preprocessing">Client Prep</th>
+    <th id="medium-col13" class="harness-timing-header" title="FHE Key Generation">Keygen</th>
+    <th id="medium-col14" class="harness-timing-header" title="AES key encoding and encryption">AES Key Enc</th>
+    <th id="medium-col15" class="harness-timing-header" title="(Encrypted) dataset preprocessing">DB Prep</th>
+    <th id="medium-col16" class="harness-timing-header" title="Encrypted AES decryption (transciphering)">AES Decrypt</th>
+    <th id="medium-col17" class="harness-timing-header" title="Encrypted computation of mini workload">Compute</th>
+    <th id="medium-col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="https://github.com/fhe-benchmarking/transciphering">Reference</a></td><td>2026&#8209;08&#8209;18 12:27:25</td><td>CPU</td><td>L</td><td class="divider"></td><td>115.6M</td><td>24.3M</td><td>260.2K</td><td class="divider"></td><td>35.83m</td><td>108.5ms</td><td>51.1ms</td><td>700us</td><td>3.1996s</td><td>281.1ms</td><td>2.7ms</td><td>1.8181m</td><td>33.95m</td><td>1.1667ms</td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+
+    <section id="large" class="results-section">
+    <h2>Large - 32768 values</h2>
+    <table id="results-large" class="display results-table">
+        <thead>
+            <tr>
+                <th colspan="4">Submitter</th> <th class="divider"></th> <th colspan="3">Bandwidth</th> <th class="divider"></th> <th colspan="10">Timing (harness)</th>
+            </tr>
+            <tr><th id="large-col0" class="submitter-header" title="Submitter Name">Name</th>
+    <th id="large-col1" class="submitter-header" title="Submission Date">Date</th>
+    <th id="large-col2" class="submitter-header" title="Platform">Env</th>
+    <th id="large-col3" class="submitter-header" title="Remote/Local">R/L</th>
+    <th id="large-col4" class="divider"></th>
+    <th id="large-col5" class="bandwidth-header" title="Size of keys">Keys</th>
+    <th id="large-col6" class="bandwidth-header" title="Encrypted AES-encrypted dataset size">Dataset</th>
+    <th id="large-col7" class="bandwidth-header" title="Encrypted results size">Result</th>
+    <th id="large-col8" class="divider"></th>
+    <th id="large-col9" class="harness-timing-header" title="Total Time">Total</th>
+    <th id="large-col10" class="harness-timing-header" title="Dataset generation, AES key generation and message encryption with AES">DB Gen</th>
+    <th id="large-col11" class="harness-timing-header" title="Cleartext implementation">Cleartext</th>
+    <th id="large-col12" class="harness-timing-header" title="Client side preprocessing">Client Prep</th>
+    <th id="large-col13" class="harness-timing-header" title="FHE Key Generation">Keygen</th>
+    <th id="large-col14" class="harness-timing-header" title="AES key encoding and encryption">AES Key Enc</th>
+    <th id="large-col15" class="harness-timing-header" title="(Encrypted) dataset preprocessing">DB Prep</th>
+    <th id="large-col16" class="harness-timing-header" title="Encrypted AES decryption (transciphering)">AES Decrypt</th>
+    <th id="large-col17" class="harness-timing-header" title="Encrypted computation of mini workload">Compute</th>
+    <th id="large-col18" class="harness-timing-header" title="Result decryption and postprocessing">Decrypt</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    </section>
+
+    <p>
+    <a class="back-link" href="index.html">&larr; Back to Transciphering</a>
+    </p>
+
+    <script>
+        var RESULTS_TABLES = [
+            { id: 'results-toy', hidden: [10, 11, 12, 15], fixed: [0, 1, 2, 3, 4, 6, 8, 9], dividers: [4, 8] },
+            { id: 'results-small', hidden: [10, 11, 12, 15], fixed: [0, 1, 2, 3, 4, 6, 8, 9], dividers: [4, 8] },
+            { id: 'results-medium', hidden: [10, 11, 12, 15], fixed: [0, 1, 2, 3, 4, 6, 8, 9], dividers: [4, 8] },
+            { id: 'results-large', hidden: [10, 11, 12, 15], fixed: [0, 1, 2, 3, 4, 6, 8, 9], dividers: [4, 8] }
+        ];
+        $(document).ready(function() {
+            RESULTS_TABLES.forEach(function(t) {
+                $('#' + t.id).DataTable({
+                    dom: 'Bfrtip',
+                    buttons: [{
+                        extend: 'colvis',
+                        columns: ':not(.no-toggle)'
+                    }],
+                    columnDefs: [
+                        { targets: t.hidden, visible: false },
+                        { targets: t.fixed, className: 'no-toggle' },
+                        { targets: t.dividers, orderable: false, searchable: false, className: 'divider' }
+                    ],
+                    pageLength: 25,
+                    order: [[1, 'desc']]
+                });
+            });
+            // Building the tables changes the page layout, so scroll again to the requested table.
+            var target = location.hash && document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+        });
+    </script>
+</body>
+</html>
